@@ -22,7 +22,14 @@ const Login = () => {
             localStorage.setItem("accessToken", response.data.access);
             localStorage.setItem("refreshToken", response.data.refresh);
 
-            navigate("/dashboard");
+            localStorage.setItem("userRole", response.data.role || "CITIZEN"); 
+            // Phir redirect karein...
+            console.log("User Role:", response.data.role);
+            if (response.data.role === "ADMIN" || response.data.role === "OFFICER") {
+                navigate("/dashboard");
+            } else {
+                navigate("/citizen/dashboard");
+            }
         }
         catch (err) {
             console.error("Login Error:", err);

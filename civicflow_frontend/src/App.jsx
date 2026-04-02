@@ -1,33 +1,45 @@
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
-import Login from './pages/login'; // ensure import matches actual filename casing (login.jsx)
-import Register from './pages/Register';
-import Dashboard from './pages/Dashboard';
-import ReportIssue from './pages/ReportIssue';
+import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
+import LandingPage from "./pages/LandingPage";
+import Login from "./pages/Login";
+import Register from "./pages/Register";
+import PrivateRoutes from "./utils/PrivateRoutes";
+import Dashboard from "./pages/Dashboard";
+
+// Citizen Pages
+import CitizenDashboard from "./pages/citizen/CitizenDashboard";
+import ReportIssue from "./pages/ReportIssue"; // (Aap isko baad mein citizen folder me move kar sakte ho)
 import IssueDetail from "./pages/IssueDetail";
-import PrivateRoutes from './utils/PrivateRoutes';
-import LandingPage from './pages/Landing';
-import CitizenDashboard from './pages/citizen/CitizenDashboard';
+
+// Admin Pages (Baad me banayenge, filhal old dashboard ko yahan rakh lete hain)
+import AdminDashboard from "./pages/admin/AdminDashboard";
 
 function App() {
   return (
-    <BrowserRouter>
+    <Router>
       <Routes>
-        <Route path="/" element={<LandingPage />} /> 
-        
+        {/* --- PUBLIC ROUTES --- */}
+        <Route path="/" element={<LandingPage />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
 
+        {/* --- PROTECTED ROUTES --- */}
         <Route element={<PrivateRoutes />}>
-          {/* --- CITIZEN ROUTES --- */}
-          <Route path="/citizen/dashboard" element={<CitizenDashboard />} />
-          <Route path="/citizen/report" element={<ReportIssue />} /> {/* Ye update kiya */}
-          <Route path="/citizen/issue/:id" element={<IssueDetail />} /> {/* Ye update kiya */}
-          
-          {/* --- ADMIN ROUTES --- */}
-          <Route path="/dashboard" element={<Dashboard />} /> 
+            
+            {/* 🎯 CITIZEN ROUTES */}
+            <Route path="/citizen/dashboard" element={<CitizenDashboard />} />
+            <Route path="/citizen/report" element={<ReportIssue />} />
+            <Route path="/citizen/issue/:id" element={<IssueDetail />} />
+
+            {/* 🎯 ADMIN/OFFICER ROUTES (Aapka item #7 aur #8) */}
+            <Route path="/dashboard" element={<Dashboard />} />
+
+            <Route path="/admin/issue/:id" element={<IssueDetail />} />
+
+            <Route path="/admin/AdminDashboard" element={<AdminDashboard />} />
+
         </Route>
       </Routes>
-    </BrowserRouter>
+    </Router>
   );
 }
 

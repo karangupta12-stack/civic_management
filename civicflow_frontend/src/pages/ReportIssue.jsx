@@ -13,6 +13,8 @@ const ReportIssue = () => {
   const [fetchingLocation, setFetchingLocation] = useState(false);
   
   const navigate = useNavigate();
+  const userRole = localStorage.getItem("userRole");
+  const dashboardPath = userRole === "CITIZEN" ? "/citizen/dashboard" : "/dashboard";
 
   // Handle Image Selection with Preview
   const handleImageChange = (e) => {
@@ -80,7 +82,7 @@ const ReportIssue = () => {
       });
 
       alert("Issue Reported Successfully! 🎉");
-      navigate("/dashboard");
+      navigate(dashboardPath);
 
     } catch (err) {
       console.error("Upload Error:", err);
@@ -301,7 +303,7 @@ const ReportIssue = () => {
           <div className="flex flex-col sm:flex-row gap-4">
             <button
               type="button"
-              onClick={() => navigate("/dashboard")}
+              onClick={() => navigate(dashboardPath)}
               className="flex-1 bg-gray-200 hover:bg-gray-300 text-gray-700 font-medium py-3 px-4 rounded-lg transition"
             >
               Cancel
