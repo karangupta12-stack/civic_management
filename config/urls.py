@@ -19,12 +19,18 @@ from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
 from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
+from apps.issues.views import ResolutionEvidenceView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/v1/auth/', include('apps.users.urls')),  # Auth URLs 
     path('api/v1/', include('apps.issues.urls')),      # Issues URLs 
     path('api/v1/analytics/', include('apps.analytics.urls')),  # Analytics URLs 
+    path(
+        'media/resolved_issues/<path:image_path>',
+        ResolutionEvidenceView.as_view(),
+        name='resolution-evidence',
+    ),
     
     # 1. Schema generation URL (Machine readable)
     path('api/schema/', SpectacularAPIView.as_view(), name='schema'),

@@ -27,7 +27,11 @@ const Login = () => {
             console.log("User Role:", response.data.role);
             if (response.data.role === "ADMIN" || response.data.role === "OFFICER") {
                 navigate("/dashboard");
-            } else {
+            } 
+            else if (response.data.role === "FIELD_WORKER"){
+                navigate("/worker/dashboard");
+            }
+            else {
                 navigate("/citizen/dashboard");
             }
         }

@@ -2,29 +2,6 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import api from "../../api/axios";
 
-const getCurrentUserId = () => {
-  const token = localStorage.getItem("accessToken");
-
-  if (!token) {
-    return null;
-  }
-
-  try {
-    const payloadSegment = token.split(".")[1];
-    const normalizedPayload = payloadSegment.replace(/-/g, "+").replace(/_/g, "/");
-    const paddedPayload = normalizedPayload.padEnd(
-      normalizedPayload.length + ((4 - (normalizedPayload.length % 4)) % 4),
-      "="
-    );
-    const payload = JSON.parse(atob(paddedPayload));
-
-    return payload.user_id != null ? String(payload.user_id) : null;
-  } catch (error) {
-    console.error("Failed to parse access token:", error);
-    return null;
-  }
-};
-
 const CitizenDashboard = () => {
   const [myIssues, setMyIssues] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -35,10 +12,7 @@ const CitizenDashboard = () => {
     const fetchMyIssues = async () => {
       try {
         const response = await api.get("/issues/");
-        const currentUserId = getCurrentUserId();
-        const issues = currentUserId
-          ? response.data.filter((issue) => String(issue.reporter) === currentUserId)
-          : response.data;
+        const issues = response.data;
 
         setMyIssues(issues);
 

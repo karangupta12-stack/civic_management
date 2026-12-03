@@ -1,6 +1,7 @@
 from django.db import models
 from django.conf import settings
-from apps.core.models import TimeStampedModel # Humara base model (UUID + Timestamp)
+from apps.core.models import TimeStampedModel
+from apps.users.models import User # Humara base model (UUID + Timestamp)
 
 class Issue(TimeStampedModel):
     # Enums for Dropdowns
@@ -26,15 +27,27 @@ class Issue(TimeStampedModel):
     # 2. What is the issue?
     title = models.CharField(max_length=255)
     description = models.TextField()
-    
-    # 3. Where is it? (SQLite friendly approach)
-    # Baad me hum isse PostGIS PointField me migrate karenge
+
     latitude = models.DecimalField(max_digits=9, decimal_places=6) 
     longitude = models.DecimalField(max_digits=9, decimal_places=6)
     address = models.CharField(max_length=255, blank=True, null=True)
 
     # 4. Media (Photo proof)
     image = models.ImageField(upload_to='issues/', blank=True, null=True)
+    
+    resolved_image = models.ImageField(upload_to='resolved_issues/', null=True, blank=True)
+    
+    assigned_to = models.ForeignKey(
+        User, on_delete=models.SET_NULL, null=True, blank=True, related_name='assigned_issues', limit_choices_to={'role': 'FIELD_WORKER'}
+    )
+    assigned_officer = models.ForeignKey(
+        User,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='officer_assigned_issues',
+        limit_choices_to={'role': 'OFFICER'},
+    )
 
     # 5. Management
     status = models.CharField(
@@ -52,6 +65,7 @@ class Issue(TimeStampedModel):
     # Jab hum AI integrate karenge, wo in fields ko auto-fill karega
     ai_classification = models.CharField(max_length=100, blank=True, null=True)
     ai_confidence_score = models.FloatField(blank=True, null=True)
+    ai_approved = models.BooleanField(null=True, blank=True)  # Admin ne AI prediction ko approve kiya ya nahi
 
     def __str__(self):
         return f"{self.title} - {self.status}"

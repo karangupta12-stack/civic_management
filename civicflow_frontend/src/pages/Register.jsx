@@ -7,7 +7,6 @@ const Register = () => {
         username: "",
         email: "",
         password: "",
-        role: "CITIZEN",
     });
 
     const [error, setError] = useState("");
@@ -118,29 +117,6 @@ const Register = () => {
                                     {showPassword ? "🐵" : "🙈"}
                                 </button>
                             </div>
-                        </div>
-
-                        {/* Role Dropdown */}
-                        <div>
-                            <label htmlFor="role" className="block text-sm font-medium text-gray-700 mb-2">
-                                Select Your Role
-                            </label>
-                            <select
-                                id="role"
-                                name="role"
-                                value={formData.role}
-                                onChange={handleChange}
-                                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition outline-none bg-white cursor-pointer"
-                            >
-                                <option value="CITIZEN">👤 Citizen</option>
-                                <option value="OFFICER">👮 Officer</option>
-                                <option value="FIELD_WORKER">🔧 Field Worker</option>
-                            </select>
-                            <p className="mt-2 text-xs text-gray-500">
-                                {formData.role === "CITIZEN" && "Report and track community issues"}
-                                {formData.role === "OFFICER" && "Manage and oversee issue resolution"}
-                                {formData.role === "FIELD_WORKER" && "Handle on-ground issue resolution"}
-                            </p>
                         </div>
 
                         {/* Submit Button */}

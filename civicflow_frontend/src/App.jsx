@@ -4,7 +4,9 @@ import Login from "./pages/Login";
 import Register from "./pages/Register";
 import PrivateRoutes from "./utils/PrivateRoutes";
 import Dashboard from "./pages/Dashboard";
-
+import AdminIssues from "./pages/admin/AdminIssues";
+import AdminAIValidation from "./pages/admin/AdminAIValidation";
+import AdminStaff from "./pages/admin/AdminStaff";
 // Citizen Pages
 import CitizenDashboard from "./pages/citizen/CitizenDashboard";
 import ReportIssue from "./pages/ReportIssue"; // (Aap isko baad mein citizen folder me move kar sakte ho)
@@ -12,6 +14,9 @@ import IssueDetail from "./pages/IssueDetail";
 
 // Admin Pages (Baad me banayenge, filhal old dashboard ko yahan rakh lete hain)
 import AdminDashboard from "./pages/admin/AdminDashboard";
+
+import WorkerDashboard from "./pages/worker/WorkerDashboard";
+import WorkerTaskUpdate from "./pages/worker/WorkerTaskUpdate";
 
 function App() {
   return (
@@ -36,7 +41,15 @@ function App() {
             <Route path="/admin/issue/:id" element={<IssueDetail />} />
 
             <Route path="/admin/AdminDashboard" element={<AdminDashboard />} />
+            <Route path="/admin/AdminIssues" element={<AdminIssues />} />
+            <Route path="/admin/staff" element={<AdminStaff />} />
 
+
+            {/* 🎯 WORKER ROUTES */}
+            <Route path="/worker/dashboard" element={<WorkerDashboard />} />
+            <Route path="/worker/update/:id" element={<WorkerTaskUpdate />} />
+
+            <Route path="/admin/ai-validation" element={<AdminAIValidation />} />
         </Route>
       </Routes>
     </Router>
