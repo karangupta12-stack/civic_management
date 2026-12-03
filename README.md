@@ -308,7 +308,7 @@ Endpoint access is enforced by backend authentication, role checks, role-scoped 
 
 ## License
 
-This project is licensed under the MIT License – see the [LICENSE](LICENSE) file for details. Copyright © 2026 **Karan Gupta**.
+This project is licensed under the MIT License – see the [LICENSE](LICENSE) file for details. Copyright © 2025 **Karan Gupta**.
 
 ## Author
 
