@@ -7,6 +7,7 @@
 ![PostgreSQL 17](https://img.shields.io/badge/PostgreSQL-17-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
 ![TensorFlow](https://img.shields.io/badge/TensorFlow-FF6F00?style=for-the-badge&logo=tensorflow&logoColor=white)
+![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)
 
 ## Overview & Problem Solved
 
@@ -304,6 +305,10 @@ Endpoint access is enforced by backend authentication, role checks, role-scoped 
 - Integrate with municipal service-management systems
 - Add email or SMS status notifications
 - Add predictive infrastructure hotspot analysis
+
+## License
+
+This project is licensed under the MIT License – see the [LICENSE](LICENSE) file for details. Copyright © 2026 **Karan Gupta**.
 
 ## Author
 
